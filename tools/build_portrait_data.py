@@ -2,10 +2,9 @@ import os, json, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 
-IMG_PATH = '/Users/tanyamishra/.gemini/antigravity/brain/3229e26a-3724-4c08-bfe8-8390b86ed4aa/.user_uploaded/media_1795105896878_1684594a.png'
-SCRATCH_DIR = '/Users/tanyamishra/.gemini/antigravity/brain/3229e26a-3724-4c08-bfe8-8390b86ed4aa/scratch'
-OUT_JS = '/Users/tanyamishra/.gemini/antigravity/scratch/living-ascii-portrait/portrait-data.js'
-
+IMG_PATH = '/Users/amar/Desktop/Living-ASCII-Portrait/amar.png'
+SCRATCH_DIR = '/Users/amar/Desktop/Living-ASCII-Portrait'
+OUT_JS = '/Users/amar/Desktop/Living-ASCII-Portrait/portrait-data.js'
 COLS = 220
 ROWS = 92
 W, H = 1024, 576

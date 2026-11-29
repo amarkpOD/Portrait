@@ -51,7 +51,7 @@ Living-ASCII-Portrait/
 
 ## 🚀 Getting Started
 
-Follow these steps to run the project locally.
+Run the project locally, then create a portrait from any image in the browser.
 
 ### 1. Clone the Repository
 
@@ -81,24 +81,30 @@ If you haven't already:
 
 Your project will automatically open in your default browser.
 
-That's it! Your Living ASCII Portrait is ready to run. ✨
+### 5. Generate a portrait from your photo
 
-## ⚙️ Regenerating the ASCII Portrait (Optional)
+1. Choose or drop an image in the upload panel. The browser reports its dimensions.
+2. Click **Generate portrait**. Images of any dimensions are resized internally to 1024 × 576, preserving their proportions and cropping the excess from the center.
+3. The browser samples the resized image into the ASCII grid and opens the animated result. Use **Change photo** to make another portrait.
+
+Image processing happens locally in your browser; no image is sent to a server. The generated portrait is kept for the current browser tab session.
+
+## ⚙️ Regenerating the bundled portrait with Python (Optional)
 
 The project includes a Python script that generates the portrait data used by the JavaScript animation.
 
-If you want to generate new portrait data, install the required dependencies:
+The Python tool is only needed to regenerate the bundled `portrait-data.js`; it is not needed for the browser upload flow. If you use it, install the dependencies:
 
 ```bash
 python3 -m pip install Pillow numpy
 ```
 
-Before running the script, update the image and output paths inside `build_portrait_data.py` to match your system.
+Before running the script, update `IMG_PATH`, `SCRATCH_DIR`, and `OUT_JS` inside `tools/build_portrait_data.py` to paths that exist on your computer. The region masks in that script are tuned for the original portrait.
 
 Then run:
 
 ```bash
-python3 build_portrait_data.py
+python3 tools/build_portrait_data.py
 ```
 
 This generates the updated `portrait-data.js` file.

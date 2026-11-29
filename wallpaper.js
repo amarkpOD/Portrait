@@ -215,7 +215,11 @@
       // Portrait occupies x: 294..1024 (730px wide) with dramatic black space on left.
       // Anchor bottom-right cleanly on standard widescreen laptops so right shoulder never floats.
       const aspect = vw / Math.max(1, vh);
-      if (aspect >= 1.28) {
+      if (DATA.generated) {
+        this.baseScale = Math.min(vw / SRC_W, vh / SRC_H);
+        this.baseOffsetX = (vw - SRC_W * this.baseScale) * 0.5;
+        this.baseOffsetY = (vh - SRC_H * this.baseScale) * 0.5;
+      } else if (aspect >= 1.28) {
         const sH = vh / SRC_H;
         const sW = vw / SRC_W;
         this.baseScale = Math.max(sH, sW);
@@ -238,6 +242,21 @@
       // Phase 2: Smooth cinematic face zoom from 7.0s to 10.4s
       const zp = smootherstep(REVEAL_END, ZOOM_END, elapsed);
       this.zoomProgress = zp;
+
+      if (DATA.generated) {
+        const targetScale = Math.min(this.baseScale * 1.55, Math.min(vw / (SRC_W * 0.72), vh / (SRC_H * 0.72)));
+        const postZoom = smoothstep(ZOOM_END, ZOOM_END + 2.5, elapsed);
+        const breathZoom = postZoom * (Math.sin((elapsed - ZOOM_END) * 0.34) * 0.018);
+        const finalScale = (this.baseScale + (targetScale - this.baseScale) * zp) * (1 + breathZoom);
+        const focusX = FACE_CX;
+        const focusY = FACE_CY;
+        const closeOffsetX = vw * 0.5 - focusX * finalScale;
+        const closeOffsetY = vh * 0.47 - focusY * finalScale;
+        this.scale = finalScale;
+        this.offsetX = this.baseOffsetX + (closeOffsetX - this.baseOffsetX) * zp;
+        this.offsetY = this.baseOffsetY + (closeOffsetY - this.baseOffsetY) * zp;
+        return;
+      }
 
       // Target close-up framing: eyes, bindi, nose, smile, upper mehendi hand & flowing side hair
       const desiredCloseHeight = 325; // portrait units spanning crown-hair to chin/upper-hand

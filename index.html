@@ -8,7 +8,29 @@
 </head>
 <body>
   <canvas id="wallpaper" aria-label="Living ASCII Portrait Wallpaper"></canvas>
+  <main id="upload-panel" class="upload-panel" aria-labelledby="upload-title">
+    <section class="upload-card">
+      <p class="eyebrow">LIVING ASCII PORTRAIT</p>
+      <h1 id="upload-title">Turn your photo into ASCII</h1>
+      <p class="intro">Choose a photo, then generate an animated portrait. Images are resized to 1024 × 576 in your browser.</p>
+      <label id="drop-zone" class="drop-zone" for="photo-input">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <strong>Choose or drop an image</strong>
+        <span>JPG, PNG, WebP and other browser-supported images</span>
+        <input id="photo-input" type="file" accept="image/*" />
+      </label>
+      <p id="image-status" class="image-status" aria-live="polite">No image selected</p>
+      <div class="actions">
+        <button id="generate-button" class="generate-button" type="button" disabled>Generate portrait</button>
+        <button id="cancel-button" class="cancel-button" type="button" hidden>Cancel</button>
+      </div>
+      <p id="error-message" class="error-message" role="alert"></p>
+      <p class="privacy-note">Your photo is processed locally and is not sent to a server.</p>
+    </section>
+  </main>
+  <button id="change-photo" class="change-photo" type="button" hidden>Change photo</button>
   <script src="portrait-data.js"></script>
+  <script src="app.js"></script>
   <script src="wallpaper.js"></script>
 </body>
 </html>
